@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="ProTuner — профессиональный тюнер для гитары, баса, укулеле и других инструментов.Работает офлайн.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ProTuner">
+  <title>ProTuner — профессиональный тюнер</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ============ MAIN TUNER ============ -->
+    <section class="view active" id="view-tuner">
+      <header class="topbar">
+        <div>
+          <h1 class="app-title">ProTuner</h1>
+          <p class="tuning-name" id="tuner-tuning-name">Гитара — Стандарт</p>
+        </div>
+        <button class="icon-btn" id="btn-settings-top" aria-label="Настройки">
+          <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </header>
+
+      <div class="tuner-content">
+        <div class="note-display" id="note-display">
+          <div class="note-name" id="note-name">—</div>
+          <div class="note-target" id="note-target">Цель: E2 · 82.4 Гц</div>
+          <div class="note-cents" id="note-cents"></div>
+        </div>
+
+        <div class="meter" id="meter">
+          <div class="meter-scale" id="meter-scale"></div>
+          <div class="meter-zone"></div>
+          <div class="meter-needle" id="meter-needle"></div>
+          <div class="meter-labels"><span>−50 ц</span><span>0</span><span>+50 ц</span></div>
+        </div>
+
+        <p class="status" id="status">Нажмите «Начать» для настройки</p>
+
+        <div class="string-strip" id="string-strip"></div>
+
+        <div class="readouts">
+          <div class="readout"><span>Частота</span><strong id="ro-freq">—</strong></div>
+          <div class="readout"><span>Отклонение</span><strong id="ro-cents">—</strong></div>
+          <div class="readout"><span>Чёткость</span><strong id="ro-clarity">—</strong></div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn primary" id="btn-listen">
+            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0m5 8v3m-4 0h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Начать</span>
+          </button>
+          <button class="btn" id="btn-reference">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zm4.5 3.5a5 5 0 0 1 0 7m2.5-10a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Тон</span>
+          </button>
+          <button class="btn" id="btn-record">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Записать</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TUNINGS ============ -->
+    <section class="view" id="view-tunings">
+      <header class="topbar"><h1 class="app-title">Стройки</h1></header>
+      <div class="list-container">
+        <h2 class="section-label">Встроенные</h2>
+        <div id="builtin-list" class="card-list"></div>
+        <h2 class="section-label">Мои стройки</h2>
+        <div id="custom-list" class="card-list"></div>
+        <button class="btn full" id="btn-add-tuning">+ Новая стройка</button>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section class="view" id="view-history">
+      <header class="topbar"><h1 class="app-title">История</h1><button class="text-btn" id="btn-clear-history">Очистить</button></header>
+      <div class="list-container"><div id="history-list" class="card-list"></div></div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="view-settings">
+      <header class="topbar"><h1 class="app-title">Настройки</h1></header>
+      <div class="list-container">
+        <div class="settings-group">
+          <h2 class="section-label">Калибровка (A4)</h2>
+          <div class="slider-row"><input type="range" id="cal-slider" min="420" max="460" step="0.1" value="440"><span id="cal-value" class="mono">440.0 Гц</span></div>
+          <div class="chip-row" id="cal-presets">
+            <button class="chip" data-cal="432">432</button><button class="chip" data-cal="438">438</button>
+            <button class="chip active" data-cal="440">440</button><button class="chip" data-cal="442">442</button>
+          </div>
+          <button class="btn full" id="btn-autocal">Автокалибровка по звуку</button>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="section-label">Строй (темперация)</h2>
+          <select id="temperament-select" class="select"></select>
+          <p class="hint" id="temperament-desc"></p>
+          <button class="btn full" id="btn-compare">Сравнить температуры</button>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="section-label">Обозначение нот</h2>
+          <div class="segmented" id="spelling-seg">
+            <button class="seg active" data-sp="sharps">Диез ♯</button>
+            <button class="seg" data-sp="flats">Бемоль ♭</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="section-label">Настройка тюнера</h2>
+          <label class="switch-row">Автоопределение струны<input type="checkbox" id="sw-autodetect" checked><span class="switch"></span></label>
+          <label class="switch-row">Эталонный тон при выборе<input type="checkbox" id="sw-reftone"><span class="switch"></span></label>
+          <label class="switch-row">Стробоскопический индикатор<input type="checkbox" id="sw-strobe"><span class="switch"></span></label>
+          <div class="slider-row"><label>Чувствительность</label><input type="range" id="sens-slider" min="0" max="1" step="0.05" value="0.5"><span id="sens-value" class="mono">50%</span></div>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="section-label">Инструменты</h2>
+          <button class="btn full" id="btn-metronome">Метроном</button>
+        </div>
+
+        <p class="version">ProTuner 1.0 · PWA · работает офлайн</p>
+      </div>
+    </section>
+
+    <!-- ============ MODALS ============ -->
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal" id="modal-content"></div>
+    </div>
+
+    <nav class="tabbar">
+      <button class="tab active" data-view="tuner"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8v8M18 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Тюнер</span></button>
+      <button class="tab" data-view="tunings"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Стройки</span></button>
+      <button class="tab" data-view="history"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>История</span></button>
+      <button class="tab" data-view="settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87M4.6 9a1.7 1.7 0 0 0-.34-1.87M15 4.6a1.7 1.7 0 0 0-1.87-.34M9 19.4a1.7 1.7 0 0 0 1.87.34" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Настройки</span></button>
+    </nav>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
